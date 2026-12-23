@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ne">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>सम्पत्ति कर गणना</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>सम्पत्ति मूल्याङ्कन तथा वर्षगत सम्पत्ति कर गणना</h1>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>करदाता र सम्पत्तिको विवरण</h2>
+      <div class="grid">
+        <label>करदाता / सम्पत्तिको नाम <input id="name" type="text"></label>
+        <label>करदाता नं. / कित्ता नं. <input id="kitta" type="text"></label>
+        <label>जग्गाको जम्मा मूल्याङ्कन (रु.) <input id="land" type="number" min="0" step="any" value="1500000"></label>
+        <label>कर लागू हुने आर्थिक वर्ष <select id="from"></select></label>
+        <label>अन्तिम गणना हुने आर्थिक वर्ष <select id="to"></select></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>संरचनाको विवरण</h2>
+      <p class="hint">प्रत्येक संरचना छुट्टै पङ्क्तिमा राख्नुहोस्। वैकल्पिक दर आवश्यक परे मात्र छान्नुहोस्।</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>संरचनाको प्रकार</th>
+              <th>बनेको आ.व.</th>
+              <th>क्षेत्रफल (वर्गफिट)</th>
+              <th>वैकल्पिक दर</th>
+              <th>प्रयोग</th>
+              <th>पुरानो दर</th>
+              <th>नयाँ दर</th>
+              <th>ह्रास %</th>
+              <th>अवधि</th>
+              <th>अन्तिम आ.व. को मूल्य (रु.)</th>
+              <th class="no-print"></th>
+            </tr>
+          </thead>
+          <tbody id="structures"></tbody>
+        </table>
+      </div>
+      <button id="add" type="button" class="no-print">+ संरचना थप्नुहोस्</button>
+    </section>
+
+    <p id="warning" role="alert" hidden></p>
+
+    <section class="summary" aria-live="polite">
+      <div><span>अन्तिम आ.व. को संरचना मूल्य</span><strong id="sumValue"></strong></div>
+      <div><span>संरचनाको संख्या</span><strong id="sumCount"></strong></div>
+      <div><span>जम्मा जरिवाना</span><strong id="sumFine"></strong></div>
+      <div><span>जम्मा शुल्क</span><strong id="sumFee"></strong></div>
+      <div class="main"><span>कुल जम्मा (कर, जरिवाना र शुल्क)</span><strong id="sumTotal"></strong></div>
+    </section>
+
+    <section class="card">
+      <h2>वर्षगत गणना</h2>
+      <div class="scroll">
+        <table id="yearly">
+          <thead>
+            <tr>
+              <th>आ.व.</th>
+              <th>जग्गा</th>
+              <th>संरचना मूल्य</th>
+              <th>सो वर्षको ह्रासकट्टी</th>
+              <th>सञ्चित ह्रासकट्टी</th>
+              <th>संरचनाको खुद मूल्य</th>
+              <th>जम्मा मूल्याङ्कन</th>
+              <th>वार्षिक कर</th>
+              <th>१५% जरिवाना</th>
+              <th>कर र जरिवाना</th>
+              <th>विद्युत महशुल</th>
+              <th>दर्ता शुल्क</th>
+              <th>वातावरण</th>
+              <th>बारुण यन्त्र</th>
+              <th>कुल जम्मा</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button id="print" type="button" class="no-print">प्रिन्ट / PDF</button>
+    </section>
+
+    <details class="card no-print">
+      <summary>दर सेटअप (हेर्न / बदल्न)</summary>
+      <p class="hint">यहाँ बदलेको दर पेज बन्द वा रिफ्रेस गर्दा हट्छ। स्थायी रूपमा बदल्न data.js सम्पादन गर्नुहोस्।</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>प्रकार</th>
+              <th>२०५८/५९–२०७२/७३</th>
+              <th>२०७३/७४–२०८३/८४</th>
+              <th>ह्रास %</th>
+              <th>अधिकतम अवधि</th>
+            </tr>
+          </thead>
+          <tbody id="rates"></tbody>
+        </table>
+      </div>
+    </details>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

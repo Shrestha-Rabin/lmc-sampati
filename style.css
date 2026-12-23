@@ -1,0 +1,253 @@
+/* अंक र चिन्ह सधैं सामान्य अंग्रेजी फन्टमा देखाउने (Preeti जस्ता पुराना फन्टबाट जोगाउन) */
+@font-face {
+  font-family: "AppDigits";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto"), local("Helvetica");
+  font-weight: 100 500;
+  unicode-range: U+0020-00FF, U+2010-2027;
+}
+
+@font-face {
+  font-family: "AppDigits";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Helvetica Bold");
+  font-weight: 600 900;
+  unicode-range: U+0020-00FF, U+2010-2027;
+}
+
+:root {
+  --ink: #1c2733;
+  --muted: #5d6b7a;
+  --line: #d8dee6;
+  --bg: #f3f5f8;
+  --accent: #14507a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "AppDigits", "Noto Sans Devanagari", Mangal, "Nirmala UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--accent);
+  color: #fff;
+  padding: 18px 16px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+input,
+select {
+  font: inherit;
+  color: var(--ink);
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+button:focus,
+summary:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+option {
+  font-family: inherit;
+}
+
+button {
+  font: inherit;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+button.remove {
+  margin: 0;
+  padding: 4px 10px;
+  background: #a33a32;
+}
+
+.hint {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .85rem;
+}
+
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+}
+
+th {
+  background: #e9eff5;
+  font-weight: 600;
+}
+
+td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#structures select {
+  min-width: 110px;
+}
+
+#yearly th,
+#yearly td {
+  padding: 6px 5px;
+}
+
+#structures select[data-key="type"] {
+  min-width: 280px;
+}
+
+#structures input,
+#rates input {
+  min-width: 90px;
+}
+
+.summary {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  margin-bottom: 16px;
+}
+
+.summary div {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.summary span {
+  display: block;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.summary strong {
+  font-size: 1.35rem;
+}
+
+.summary .main {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.summary .main span {
+  color: #dbe8f3;
+}
+
+#warning {
+  background: #fff4d6;
+  border: 1px solid #e0b84c;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  header,
+  .summary .main {
+    color: #000;
+    background: #fff;
+  }
+
+  .summary .main span {
+    color: #000;
+  }
+
+  .scroll {
+    overflow: visible;
+  }
+
+  table {
+    font-size: .7rem;
+  }
+}
